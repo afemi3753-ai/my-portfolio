@@ -1,0 +1,387 @@
+@media (max-width:992px){
+
+    .navbar{
+
+        display:none;
+
+    }
+
+    .header-buttons{
+
+        display:none;
+
+    }
+
+    .menu-btn{
+
+        display:block;
+
+    }
+
+}
+
+@media (max-width: 900px){
+
+.hero{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+padding:80px 20px;
+
+}
+
+.hero-content p{
+
+margin:auto;
+
+margin-bottom:40px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.socials{
+
+justify-content:center;
+
+}
+
+.hero-image{
+
+margin-top:50px;
+
+}
+
+}
+
+@media (max-width:992px){
+
+.about-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.image-card{
+
+max-width:400px;
+
+margin:auto;
+
+}
+
+.about-info{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media (max-width:600px){
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media (max-width:992px){
+
+.services-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media (max-width:768px){
+
+.services-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.service-card{
+
+text-align:center;
+
+}
+
+.service-icon{
+
+margin:0 auto 25px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.projects-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.project-links{
+
+flex-direction:column;
+
+}
+
+}
+
+@media (max-width:992px){
+
+.skills-container{
+
+grid-template-columns:1fr;
+
+}
+
+.tech-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+@media (max-width:768px){
+
+.tech-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.skills-bars{
+
+padding:30px;
+
+}
+
+}
+
+@media (max-width:500px){
+
+.tech-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media (max-width:992px){
+
+.contact-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media (max-width:600px){
+
+.contact-info,
+
+.contact-form{
+
+padding:30px 20px;
+
+}
+
+.info-item{
+
+flex-direction:column;
+
+text-align:center;
+}
+
+.social-links{
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+}
+/*==========================
+  PREMIUM POLISH — responsive refinements
+==========================*/
+@media (max-width:992px){
+.header{padding:0 12px 0 22px}
+.menu-btn{display:grid;place-items:center}
+.about-container{gap:50px}
+.about-info{grid-template-columns:repeat(2,1fr);text-align:left}
+.stat-card{text-align:center}
+.skills-bars,.contact-info,.contact-form{padding:34px}
+}
+@media (max-width:900px){
+.hero{padding:120px 22px 60px;gap:20px}
+.hero-content{display:flex;flex-direction:column;align-items:center}
+.hero-content p{margin-inline:auto}
+.orb-container{min-height:380px}
+}
+@media (max-width:600px){
+.section{padding-block:80px}
+.section-title{margin-bottom:48px}
+.about-info{grid-template-columns:1fr}
+.hero-buttons{width:100%}
+.hero-buttons .btn{flex:1 1 100%}
+.project-card{border-radius:24px}
+.projects-grid{grid-template-columns:1fr}
+footer{justify-content:center;text-align:center}
+}
+
+/*==========================
+  SMALL-SCREEN HARDENING
+  Loads last, so these rules win over earlier ones.
+  Covers phones down to 320px wide, landscape phones, and touch devices.
+==========================*/
+
+/* ---- Base safety: nothing may push the page wider than the screen ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,video,model-viewer{max-width:100%}
+.about-info h4,.info-item h4,.project-content h3,.project-content p,.service-card p{overflow-wrap:anywhere}
+.tech-stack{flex-wrap:wrap}
+
+/* Grid children must be allowed to shrink, or long text forces overflow */
+.hero-content,.orb-container,.about-content,.about-image,
+.project-card,.service-card,.stat-card,.tech-card,
+.skills-bars,.tech-grid,.contact-info,.contact-form,.info-item>div{min-width:0}
+
+/* ---- Tablets and large phones (up to 900px) ---- */
+@media (max-width:900px){
+.hero{min-height:auto}
+/* model-viewer has an inline 500px height, so !important is required */
+.orb-container model-viewer{height:clamp(260px,65vw,420px)!important}
+.hero-content h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.1}
+.hero-content h2{font-size:clamp(1.1rem,4.6vw,1.7rem);line-height:1.3}
+.hero-content p{font-size:clamp(.95rem,3.8vw,1.05rem);max-width:60ch}
+.section-title h2{font-size:clamp(1.55rem,6.4vw,2.4rem);line-height:1.2}
+.section{padding-inline:clamp(16px,5vw,48px)}
+.services-grid,.projects-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- Phones (up to 600px) ---- */
+@media (max-width:600px){
+.header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.logo a{font-size:1.35rem}
+.menu-btn{min-width:44px;min-height:44px;font-size:1.5rem}
+
+.hero{padding:104px 16px 48px}
+.socials{flex-wrap:wrap;gap:10px 16px}
+.hero-buttons{flex-direction:column;gap:12px}
+.hero-buttons .btn{width:100%}
+
+/* Comfortable tap targets for every button on touch screens */
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+
+.about-info{grid-template-columns:minmax(0,1fr);gap:16px}
+.about-content .btn{width:100%}
+
+/* Stats: 2 columns on normal phones, 1 on the tiniest (see below) */
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat-card{padding:22px 12px}
+.stat-card h2{font-size:clamp(1.6rem,8vw,2.2rem)}
+.stat-card p{font-size:.85rem}
+
+.service-card,.project-content{padding:24px 20px}
+.project-links{flex-direction:column;gap:10px}
+.project-links .btn{width:100%}
+
+.skills-bars{padding:24px 18px}
+.skill-info{font-size:.92rem}
+.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tech-card{padding:14px 8px;font-size:.88rem;text-align:center}
+
+.contact-info,.contact-form{padding:24px 16px}
+/* 16px inputs stop iOS Safari from zooming the page when you tap a field */
+.contact-form input,.contact-form textarea{font-size:16px;width:100%}
+.contact-form .btn{width:100%}
+.social-links{gap:10px 16px}
+
+footer{flex-direction:column;gap:10px;padding:32px 16px;text-align:center}
+}
+
+/* ---- Small phones (up to 400px, e.g. iPhone SE, Galaxy A-series) ---- */
+@media (max-width:400px){
+.hero{padding:96px 14px 40px}
+.hero-content h1{font-size:clamp(1.8rem,10vw,2.2rem)}
+.hero-tag{font-size:.85rem}
+.section{padding-block:64px;padding-inline:14px}
+.section-title{margin-bottom:36px}
+.service-card,.project-content{padding:20px 16px}
+.tech-card{font-size:.82rem}
+.info-item{gap:8px}
+}
+
+/* ---- Very small phones (up to 360px) ---- */
+@media (max-width:360px){
+.stats-grid{grid-template-columns:minmax(0,1fr)}
+.orb-container{min-height:300px}
+.orb-container model-viewer{height:260px!important}
+.logo a{font-size:1.2rem}
+.btn{padding-inline:16px;font-size:.92rem}
+}
+
+/* ---- Tiny screens (up to 320px) ---- */
+@media (max-width:320px){
+.tech-grid{grid-template-columns:minmax(0,1fr)}
+.contact-info,.contact-form{padding:20px 12px}
+}
+
+/* ---- Landscape phones: short screens need tighter vertical spacing ---- */
+@media (max-height:480px) and (orientation:landscape){
+.hero{padding-top:88px;padding-bottom:32px}
+.orb-container model-viewer{height:240px!important}
+.section{padding-block:56px}
+}
+
+/* ---- Hover effects only where a mouse exists; no sticky hover on touch ---- */
+@media (hover:none){
+.service-card:hover,.project-card:hover,.tech-card:hover,.stat-card:hover{transform:none}
+}
+
+/* ---- Respect people who turn off motion ---- */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/*==========================
+  MENU + HEADER STATES
+==========================*/
+.header{transition:background .4s,box-shadow .4s}
+.header.scrolled{background:rgba(10,13,28,.78);box-shadow:var(--inset),0 14px 40px -18px rgba(0,0,0,.7)}
+.menu-btn.active{background:rgba(129,151,255,.2);border-color:rgba(129,151,255,.4)}
+/* "Download CV" lives inside the mobile menu, because the header buttons are hidden on small screens */
+.nav-cta{display:none}
+@media (max-width:992px){
+.nav-cta{display:block;margin-top:6px;padding-top:10px;border-top:1px solid var(--glass-border)}
+.navbar.show .nav-links .nav-cta a{color:var(--white);background:rgba(255,255,255,.06)}
+}

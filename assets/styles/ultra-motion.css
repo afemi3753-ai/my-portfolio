@@ -1,0 +1,333 @@
+/* =========================================================
+   ULTRA-MOTION LAYER (Non-invasive Animation Upgrade)
+   ========================================================= */
+
+:root {
+  --um-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --um-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --um-glow: rgba(99, 102, 241, 0.35);
+}
+
+/* Smooth scrolling across the page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 1. Scroll Progress Bar (Injected by JS) */
+#um-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #6366f1, #ec4899, #06b6d4);
+  z-index: 99999;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* 2. Custom Cursor Follower (Injected by JS, desktop only) */
+@media (pointer: fine) {
+  #um-cursor-aura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* 3. Scroll-Reveal States (Applied dynamically by JS) */
+.um-reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s var(--um-ease-out),
+    transform 0.75s var(--um-ease-out),
+    filter 0.75s var(--um-ease-out);
+  will-change: opacity, transform, filter;
+}
+
+.um-reveal.um-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Stagger delays for sibling cards/items */
+.um-delay-1 { transition-delay: 0.08s !important; }
+.um-delay-2 { transition-delay: 0.16s !important; }
+.um-delay-3 { transition-delay: 0.24s !important; }
+.um-delay-4 { transition-delay: 0.32s !important; }
+
+/* 4. Continuous Ambient Float for Profile/Hero Images */
+@keyframes um-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+header img,
+.hero img,
+[class*="hero"] img,
+[class*="profile"] img {
+  animation: um-float 5.5s ease-in-out infinite;
+}
+
+/* 5. Interactive Card 3D Hover & Shimmer Sweep */
+article,
+.card,
+[class*="project"],
+[class*="service"],
+[class*="work"] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--um-ease-bounce),
+    box-shadow 0.35s var(--um-ease-out) !important;
+  transform-style: preserve-3d;
+}
+
+article:hover,
+.card:hover,
+[class*="project"]:hover,
+[class*="service"]:hover,
+[class*="work"]:hover {
+  box-shadow: 0 18px 40px -12px var(--um-glow) !important;
+}
+
+/* Light sweep across cards on hover */
+article::after,
+.card::after,
+[class*="project"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  transition: left 0.65s var(--um-ease-out);
+}
+
+article:hover::after,
+.card:hover::after,
+[class*="project"]:hover::after {
+  left: 140%;
+}
+
+/* 6. Magnetic & Ripple Buttons / Links */
+a,
+button,
+.btn,
+[class*="btn"] {
+  transition:
+    transform 0.25s var(--um-ease-bounce),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button:active,
+.btn:active,
+[class*="btn"]:active {
+  transform: scale(0.95) !important;
+}
+
+/* 7. Navigation Underline Slide */
+nav a {
+  position: relative;
+}
+
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s var(--um-ease-out);
+}
+
+nav a:hover::before {
+  width: 100%;
+}
+
+/* Respect Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   CURSOR & FOLLOWER ANIMATION LAYER
+   ========================================================= */
+@media (pointer: fine) {
+  /* Hide system cursor only when custom cursor is active */
+  body.um-cursor-active,
+  body.um-cursor-active a,
+  body.um-cursor-active button,
+  body.um-cursor-active [role="button"],
+  body.um-cursor-active .btn,
+  body.um-cursor-active [class*="btn"] {
+    cursor: none !important;
+  }
+
+  /* Precision inner cursor dot */
+  #um-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.9), 0 0 2px rgba(0, 0, 0, 0.6);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 100001;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) scale(1);
+    transition:
+      width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      margin 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.2s ease,
+      opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  /* Lagging follower ring */
+  #um-cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(99, 102, 241, 0.75);
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 72%);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.22);
+    pointer-events: none;
+    z-index: 100000;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) scale(1);
+    transition:
+      width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      background 0.25s ease,
+      opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  /* Optional floating label badge inside/near follower (e.g. "View") */
+  #um-cursor-badge {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 100002;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) scale(0.75);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Hover state over links & buttons */
+  body.um-cursor-link #um-cursor-dot {
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    background: #ec4899;
+  }
+
+  body.um-cursor-link #um-cursor-follower {
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+    margin-top: -27px;
+    border-color: rgba(236, 72, 153, 0.9);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.16) 0%, transparent 75%);
+  }
+
+  /* Hover state over project / work cards */
+  body.um-cursor-card #um-cursor-follower {
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    margin-top: -36px;
+    border-color: rgba(6, 182, 212, 0.85);
+    background: rgba(6, 182, 212, 0.1);
+  }
+
+  body.um-cursor-card #um-cursor-badge {
+    opacity: 1;
+    transform: translate3d(var(--badge-x, -100px), var(--badge-y, -100px), 0) scale(1);
+  }
+
+  /* Click / press pulse */
+  body.um-cursor-down #um-cursor-dot {
+    transform: translate3d(var(--dot-x, -100px), var(--dot-y, -100px), 0) scale(0.65);
+  }
+
+  body.um-cursor-down #um-cursor-follower {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+  }
+
+  /* Subtle fading trail dots */
+  .um-cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.45);
+    pointer-events: none;
+    z-index: 99999;
+    will-change: transform, opacity;
+  }
+}
